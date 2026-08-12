@@ -1,0 +1,24 @@
+# Local environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Downloaded model weights and Hugging Face cache
+models/
+data/huggingface/
+
+# User-provided source corpus; verify rights before sharing
+data/markdown/*
+data/pdf/*
+
+# Generated databases, vectors, logs, and status files
+data/index/*.sqlite
+data/index/*.sqlite-*
+data/index/**/*.sqlite
+data/index/**/*.sqlite-*
+data/index/**/*.npy
+data/index/**/*.log
+data/index/**/status.json
+data/index/**/MANIFEST.json

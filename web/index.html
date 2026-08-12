@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>海德格尔全集 · 语义检索</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">HEIDEGGER · GA 1–100</p>
+      <h1>海德格尔全集<br><em>语义检索</em></h1>
+      <p class="intro">输入一个句子、释义或概念，寻找不同卷册中的相近段落。</p>
+    </header>
+
+    <section class="search-panel" aria-label="检索条件">
+      <form id="search-form">
+        <label for="query">检索句子</label>
+        <textarea id="query" rows="3" placeholder="例如：焦虑没有确定对象，却使世界整体失去意义" required></textarea>
+        <div class="controls">
+          <label class="control">
+            <span>模式</span>
+            <select id="mode">
+              <option value="hybrid">混合检索</option>
+              <option value="dense">语义检索</option>
+              <option value="fts">关键词检索</option>
+            </select>
+          </label>
+          <label class="control volume-control">
+            <span>限定卷号 <small>可选</small></span>
+            <input id="volumes" type="text" placeholder="例如：2 9 65">
+          </label>
+          <button id="submit" type="submit">开始检索 <span>↗</span></button>
+        </div>
+      </form>
+      <div class="examples" aria-label="示例查询">
+        <span>试试：</span>
+        <button type="button" data-example="人不是先作为孤立主体存在，后来才接触一个外部世界；在世是他的基本结构">在世与主体</button>
+        <button type="button" data-example="本有不是一个先验概念，而是存在真理的发生事件">本有与真理</button>
+        <button type="button" data-example="畏没有对象，存在者整体在其中脱落">焦虑与无</button>
+      </div>
+    </section>
+
+    <section id="status" class="status" aria-live="polite">等待输入。</section>
+    <section id="results" class="results" aria-live="polite"></section>
+    <footer>本地索引 · BGE-M3 语义向量 · FTS5 关键词 · 结果须回到原文核验</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
